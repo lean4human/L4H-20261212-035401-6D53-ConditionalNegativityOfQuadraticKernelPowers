@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035401-6D53-ConditionalNegativityOfQuadraticKernelPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer, let $\\lambda_1,\\ldots,\\lambda_n$ be positive real numbers, and let $t$ and $r$ be real numbers with $-2\\le t\\le 0$ and $0\\le r\\le 1$. Define\n$$\nA=\\bigl[(\\lambda_i^2+t\\lambda_i\\lambda_j+\\lambda_j^2)^r\\bigr]_{i,j=1}^n.\n$$\nIs $A$ conditionally negative definite for every such choice? In other words, does\n$$\n\\sum_{i=1}^n\\sum_{j=1}^n c_i A_{ij}c_j\\le 0\n$$\nhold for every $c=(c_1,\\ldots,c_n)\\in\\mathbb{R}^n$ with $\\sum_{i=1}^n c_i=0$?",
+          "title": "Conditional negative definiteness of entrywise powers of quadratic kernel matrices",
+          "value": "The question tests how entrywise powers affect conditional negative definiteness for a family of quadratic kernels on the positive real line."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数，$\\lambda_1,\\ldots,\\lambda_n$ 为正实数，$t,r$ 为实数，满足 $-2\\le t\\le 0$ 且 $0\\le r\\le 1$。定义\n$$\nA=\\bigl[(\\lambda_i^2+t\\lambda_i\\lambda_j+\\lambda_j^2)^r\\bigr]_{i,j=1}^n.\n$$\n对所有这样的选择，矩阵 $A$ 都是条件负定的吗？也就是说，是否对每个满足 $\\sum_{i=1}^n c_i=0$ 的 $c=(c_1,\\ldots,c_n)\\in\\mathbb{R}^n$ 都有\n$$\n\\sum_{i=1}^n\\sum_{j=1}^n c_i A_{ij}c_j\\le 0?\n$$",
+          "title": "二次核矩阵逐项幂的条件负定性",
+          "value": "该问题考察逐项取幂如何影响正实数轴上一族二次核的条件负定性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rajendra Bhatia",
+          "Tanvi Jain"
+        ],
+        "locator": "Section Two, subsection Nine, the question after Equation Two dot Sixteen, printed page 218 and PDF page 13",
+        "path": "README.md",
+        "prior_credit": "Bhatia and Jain formulated the question. Their Theorem Two dot Ten proves conditional negative definiteness for exponents up to one half over a wider coefficient interval. The passage that poses the question cites earlier results covering the full exponent interval at both coefficient endpoints.",
+        "revision": "f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
+        "sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590"
+      },
+      "state": "preparing",
+      "target_digest": "b83aa62c76ad9bf9563a1f798fd8299186a7791fefaa02737973aa49c68b77fe"
+    }
+  }
 }
