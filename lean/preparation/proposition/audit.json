@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single input is allowed. A repeated positive value is allowed at any input size.",
+      "clause": "positive-finite-inputs",
+      "conclusion": "These binders quantify every allowed collection of entries before the matrix and its quadratic form are defined.",
+      "definitions": "The finite index type gives exactly one index per input and a function on that type specifies a tuple of real numbers.",
+      "dependencies": "The binder uses natural numbers, a finite index type and the real numbers in Mathlib.",
+      "hypotheses": "The size is positive and each individual input is strictly positive. Equal inputs satisfy these hypotheses.",
+      "nonvacuity": "For any positive size the tuple with every entry equal to one satisfies the hypotheses.",
+      "quantifiers": "The number of inputs ranges over every positive integer and the indexed family ranges over all real tuples of that size.",
+      "scope_and_credit": "The opening of Theorem Two dot Ten gives positive inputs for the equation named in the authors’ question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four comparisons are weak, so both coefficient endpoints and both exponent endpoints are included.",
+      "clause": "closed-real-parameter-ranges",
+      "conclusion": "The quadratic form inequality is required at every pair in these intervals.",
+      "definitions": "The two comparisons on each parameter express membership in its closed real interval.",
+      "dependencies": "This clause uses the order on real numbers and ordinary implication between propositions.",
+      "hypotheses": "The coefficient ranges from minus two to zero inclusive. The exponent ranges from zero to one inclusive.",
+      "nonvacuity": "Coefficient minus one and exponent three quarters give an admissible pair in the interior of both intervals.",
+      "quantifiers": "Every real coefficient and every real exponent are quantified independently for each admissible input family.",
+      "scope_and_credit": "The full rectangle comes from the authors’ question after Equation Two dot Sixteen. Theorem Two dot Ten supplies its lower exponent portion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base can vanish when the coefficient is minus two and the two input values coincide.",
+      "clause": "entrywise-real-power-matrix",
+      "conclusion": "Swapping the two indices preserves each base and its power, so the resulting real matrix is symmetric.",
+      "definitions": "Each entry is the real power of the sum of the two input squares and the coefficient times their product.",
+      "dependencies": "The target uses a Mathlib matrix with finite row and column index types and the Mathlib real power operation.",
+      "hypotheses": "The inputs are positive and the coefficient is at least minus two, which together make the base nonnegative.",
+      "nonvacuity": "Two positive inputs equal to one, coefficient minus one and exponent one give a matrix with every entry equal to one.",
+      "quantifiers": "For each parameter pair and input tuple the matrix has one entry for each ordered pair of finite indices.",
+      "scope_and_credit": "Equation Two dot Thirteen of Bhatia and Jain, printed page 217, gives exactly this entrywise matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coefficient minus two the zero base occurs precisely for equal input values, including along the diagonal.",
+      "clause": "coincident-inputs-and-zero-power",
+      "conclusion": "At exponent zero, real power gives one at every entry, so the quadratic form of a vector with coordinate sum zero is zero.",
+      "definitions": "The base decomposes into the square of the difference plus the input product multiplied by the coefficient plus two.",
+      "dependencies": "Mathlib real power at exponent zero gives one for any real base, including a base of zero.",
+      "hypotheses": "The coefficient lower bound and positive inputs make the product term in that decomposition nonnegative.",
+      "nonvacuity": "An input tuple of two ones with coefficient minus two and exponent zero exercises the zero base convention.",
+      "quantifiers": "Coincident indexed values are permitted for any positive size and the convention applies to every matrix entry.",
+      "scope_and_credit": "The printed question includes the zero exponent and coefficient minus two. The frozen assumptions specify the convention for their joint boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector always qualifies and equality is allowed. At size one the sole qualifying vector is zero.",
+      "clause": "zero-sum-quadratic-form-test",
+      "conclusion": "The required inequality says that the quadratic form is nonpositive on the entire zero sum subspace.",
+      "definitions": "The real quadratic form is the double sum of each matrix entry multiplied by the two corresponding test coordinates.",
+      "dependencies": "Mathlib finite sums express both the zero coordinate sum and the quadratic form without any auxiliary spectral hypothesis.",
+      "hypotheses": "The restriction is that the sum of the test coordinates equals zero. Symmetry follows from the matrix formula.",
+      "nonvacuity": "At size two the vector with coordinates one and minus one supplies a nonzero test vector.",
+      "quantifiers": "For each admissible matrix the claim quantifies over all real test vectors with the same finite index set as the inputs.",
+      "scope_and_credit": "Section One defines conditional negative definiteness using the zero sum subspace. The question after Equation Two dot Sixteen applies that definition to this matrix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b48697003186fa8012797c8304ed8f4138db5894c395523d14a5482a30537540",
+  "repository": "lean4human/L4H-20261212-035401-6D53-ConditionalNegativityOfQuadraticKernelPowers",
+  "reviewer_operation": "site-review-lhRzb3dIMRHlB7DhHNh66xQf6QplHHSXL-6GKohg5Ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed question on page 218 fixes the coefficient and exponent intervals and refers directly to Equation Two dot Thirteen on page 217. Theorem Two dot Ten on that page fixes the positive finite inputs and Section One on page 206 specifies the zero sum quadratic form test. The frozen proposition preserves each of these conditions with the exponent zero convention stated in the manuscript. Theorem Two dot Ten and the cited coefficient endpoints account for the partial results discussed before the question.",
+  "source_digest": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590",
+  "target_id": "proposition"
+}

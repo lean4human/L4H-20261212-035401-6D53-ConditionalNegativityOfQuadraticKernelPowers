@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer, let $\\lambda_1,\\ldots,\\lambda_n$ be positive real numbers",
+      "id": "positive-finite-inputs",
+      "lean_fragment": "∀ (n : ℕ) (lam : Fin n → ℝ), 0 < n → (∀ i, 0 < lam i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $t$ and $r$ be real numbers with $-2\\le t\\le 0$ and $0\\le r\\le 1$.",
+      "id": "closed-real-parameter-ranges",
+      "lean_fragment": "∀ (t r : ℝ), -2 ≤ t → t ≤ 0 → 0 ≤ r → r ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nA=\\bigl[(\\lambda_i^2+t\\lambda_i\\lambda_j+\\lambda_j^2)^r\\bigr]_{i,j=1}^n.\n$$",
+      "id": "entrywise-real-power-matrix",
+      "lean_fragment": "let A : Matrix (Fin n) (Fin n) ℝ := fun i j =>\n        Real.rpow (lam i ^ 2 + t * lam i * lam j + lam j ^ 2) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Repeated inputs are allowed. The base of each entry is nonnegative since it equals $(\\lambda_i-\\lambda_j)^2+(t+2)\\lambda_i\\lambda_j$. At exponent zero, the entrywise power is the all-ones matrix, with $0^0=1$.",
+      "id": "coincident-inputs-and-zero-power",
+      "lean_fragment": "∀ (n : ℕ) (lam : Fin n → ℝ), 0 < n → (∀ i, 0 < lam i) →\n    ∀ (t r : ℝ), -2 ≤ t → t ≤ 0 → 0 ≤ r → r ≤ 1 →\n      let A : Matrix (Fin n) (Fin n) ℝ := fun i j =>\n        Real.rpow (lam i ^ 2 + t * lam i * lam j + lam j ^ 2) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $A$ conditionally negative definite for every such choice? In other words, does\n$$\n\\sum_{i=1}^n\\sum_{j=1}^n c_i A_{ij}c_j\\le 0\n$$\nhold for every $c=(c_1,\\ldots,c_n)\\in\\mathbb{R}^n$ with $\\sum_{i=1}^n c_i=0$?",
+      "id": "zero-sum-quadratic-form-test",
+      "lean_fragment": "∀ c : Fin n → ℝ, Finset.univ.sum c = 0 →\n        Finset.univ.sum (fun i =>\n          Finset.univ.sum (fun j => c i * A i j * c j)) ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
+  "reading": {
+    "en": {
+      "contribution": "The registration expresses the original question as a universal inequality for the real quadratic form of the entrywise powers of the quadratic kernel. It makes explicit the convention that a zero base raised to exponent zero contributes one.",
+      "credit": "Rajendra Bhatia and Tanvi Jain posed this question and proved the smaller exponent range in Theorem Two dot Ten. For the coefficient endpoints they cite Bapat and Raghavan and their own earlier paper on the inertia of matrices of powers of pairwise sums, respectively.",
+      "motivation": "The authors established conditional negative definiteness for smaller exponents over a wider coefficient interval and cite established results at both endpoints of the coefficient interval in the question. They ask whether the property persists for every coefficient from minus two to zero and every exponent from zero to one.",
+      "statement": "Let $n$ be a positive integer, let $\\lambda_1,\\ldots,\\lambda_n$ be positive real numbers, and let $t$ and $r$ be real numbers with $-2\\le t\\le 0$ and $0\\le r\\le 1$. Define\n$$\nA=\\bigl[(\\lambda_i^2+t\\lambda_i\\lambda_j+\\lambda_j^2)^r\\bigr]_{i,j=1}^n.\n$$\nIs $A$ conditionally negative definite for every such choice? In other words, does\n$$\n\\sum_{i=1}^n\\sum_{j=1}^n c_i A_{ij}c_j\\le 0\n$$\nhold for every $c=(c_1,\\ldots,c_n)\\in\\mathbb{R}^n$ with $\\sum_{i=1}^n c_i=0$?",
+      "title": "Conditional negative definiteness of entrywise powers of quadratic kernel matrices"
+    },
+    "zh": {
+      "contribution": "登记把原问写成二次核逐项取幂后的全称二次型不等式，检验向量的坐标和须为零。题面明确说明底数和指数同为零时按一取值。",
+      "credit": "Rajendra Bhatia 和 Tanvi Jain 提出此问，并在定理二点十证明了较小指数范围的情形。就系数的两个端点，他们依次引用 Bapat 与 Raghavan 的著作及二位作者自己关于两两和的幂矩阵惯性的论文。",
+      "motivation": "原作者在较宽的系数区间内证明了较小指数下的条件负定性，并引用既有结果说明所问系数区间的两个端点各自覆盖整个指数区间。由此他们追问，当系数从负二到零且指数从零到一时，该性质是否始终成立。",
+      "statement": "设 $n$ 为正整数，$\\lambda_1,\\ldots,\\lambda_n$ 为正实数，$t,r$ 为实数，满足 $-2\\le t\\le 0$ 且 $0\\le r\\le 1$。定义\n$$\nA=\\bigl[(\\lambda_i^2+t\\lambda_i\\lambda_j+\\lambda_j^2)^r\\bigr]_{i,j=1}^n.\n$$\n对所有这样的选择，矩阵 $A$ 都是条件负定的吗？也就是说，是否对每个满足 $\\sum_{i=1}^n c_i=0$ 的 $c=(c_1,\\ldots,c_n)\\in\\mathbb{R}^n$ 都有\n$$\n\\sum_{i=1}^n\\sum_{j=1}^n c_i A_{ij}c_j\\le 0?\n$$",
+      "title": "二次核矩阵逐项幂的条件负定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035401-6D53-ConditionalNegativityOfQuadraticKernelPowers",
+  "review_scope": {
+    "boundary_cases": "Both parameter intervals are closed. Equal inputs are allowed, and the real power evaluates to one at exponent zero even when the base vanishes.",
+    "correspondence": {
+      "conclusion": "Every admissible real matrix has a nonpositive quadratic form on every real vector whose coordinates sum to zero.",
+      "correspondence": "Lean functions on the same finite index type represent the inputs and test vector. The two sums in the target run over exactly the pairs in the frozen quadratic form.",
+      "definitions": "Equation Two dot Thirteen gives the entrywise powered quadratic kernel. Section One defines conditional negative definiteness by the nonpositive quadratic form on the subspace of vectors whose coordinates sum to zero.",
+      "hypotheses": "The positive finite input family comes from Theorem Two dot Ten. The original question supplies the closed coefficient interval from minus two to zero and the closed exponent interval from zero to one.",
+      "reviewer": "site-review-lhRzb3dIMRHlB7DhHNh66xQf6QplHHSXL-6GKohg5Ig",
+      "scope": "This is the authors’ independently posed quadratic kernel powers question. Conjecture One concerns the class of Stolarsky mean matrices, and Theorem Two dot Eleven concerns a separate cubic kernel.",
+      "source_statement": "In subsection Nine of Section Two, the question after Equation Two dot Sixteen asks about conditional negative definiteness of Equation Two dot Thirteen throughout the stated coefficient and exponent intervals."
+    },
+    "dependencies": "The original question, the referenced matrix equation and the introductory definition supply all mathematical obligations. The Lean proposition uses only the Mathlib objects for real powers, finite indexing and sums.",
+    "domains": "The target ranges over positive finite sizes, positive real inputs, two real parameters, and real test vectors of the corresponding size.",
+    "nonvacuity": "Two distinct positive inputs, coefficient minus one, exponent three quarters and the test vector with coordinates one and minus one meet every hypothesis.",
+    "preparer": "site-publication-f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
+    "reviewer": "site-review-lhRzb3dIMRHlB7DhHNh66xQf6QplHHSXL-6GKohg5Ig",
+    "source_sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590",
+    "target_digest": "b83aa62c76ad9bf9563a1f798fd8299186a7791fefaa02737973aa49c68b77fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rajendra Bhatia",
+      "Tanvi Jain"
+    ],
+    "locator": "Section Two, subsection Nine, the question after Equation Two dot Sixteen, printed page 218 and PDF page 13",
+    "path": "README.md",
+    "prior_credit": "Bhatia and Jain formulated the question. Their Theorem Two dot Ten proves conditional negative definiteness for exponents up to one half over a wider coefficient interval. The passage that poses the question cites earlier results covering the full exponent interval at both coefficient endpoints.",
+    "revision": "f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
+    "sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590"
+  },
+  "source_digest": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590",
+  "sources": {
+    "README.md": {
+      "sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (lam : Fin n → ℝ), 0 < n → (∀ i, 0 < lam i) →\n    ∀ (t r : ℝ), -2 ≤ t → t ≤ 0 → 0 ≤ r → r ≤ 1 →\n      let A : Matrix (Fin n) (Fin n) ℝ := fun i j =>\n        Real.rpow (lam i ^ 2 + t * lam i * lam j + lam j ^ 2) r\n      ∀ c : Fin n → ℝ, Finset.univ.sum c = 0 →\n        Finset.univ.sum (fun i =>\n          Finset.univ.sum (fun j => c i * A i j * c j)) ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "b83aa62c76ad9bf9563a1f798fd8299186a7791fefaa02737973aa49c68b77fe"
+  },
+  "target_id": "proposition"
+}
