@@ -24,6 +24,30 @@
           "value": "该问题考察逐项取幂如何影响正实数轴上一族二次核的条件负定性。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parameter intervals are closed. Equal inputs are allowed, and the real power evaluates to one at exponent zero even when the base vanishes.",
+        "correspondence": {
+          "conclusion": "Every admissible real matrix has a nonpositive quadratic form on every real vector whose coordinates sum to zero.",
+          "correspondence": "Lean functions on the same finite index type represent the inputs and test vector. The two sums in the target run over exactly the pairs in the frozen quadratic form.",
+          "definitions": "Equation Two dot Thirteen gives the entrywise powered quadratic kernel. Section One defines conditional negative definiteness by the nonpositive quadratic form on the subspace of vectors whose coordinates sum to zero.",
+          "hypotheses": "The positive finite input family comes from Theorem Two dot Ten. The original question supplies the closed coefficient interval from minus two to zero and the closed exponent interval from zero to one.",
+          "reviewer": "site-review-lhRzb3dIMRHlB7DhHNh66xQf6QplHHSXL-6GKohg5Ig",
+          "scope": "This is the authors’ independently posed quadratic kernel powers question. Conjecture One concerns the class of Stolarsky mean matrices, and Theorem Two dot Eleven concerns a separate cubic kernel.",
+          "source_statement": "In subsection Nine of Section Two, the question after Equation Two dot Sixteen asks about conditional negative definiteness of Equation Two dot Thirteen throughout the stated coefficient and exponent intervals."
+        },
+        "dependencies": "The original question, the referenced matrix equation and the introductory definition supply all mathematical obligations. The Lean proposition uses only the Mathlib objects for real powers, finite indexing and sums.",
+        "domains": "The target ranges over positive finite sizes, positive real inputs, two real parameters, and real test vectors of the corresponding size.",
+        "evidence": {
+          "audit_sha256": "2d4bbd66bcaf117138eb643a4cb3e8dd3b809bdc84af222e05530eab710f3ba2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b48697003186fa8012797c8304ed8f4138db5894c395523d14a5482a30537540"
+        },
+        "nonvacuity": "Two distinct positive inputs, coefficient minus one, exponent three quarters and the test vector with coordinates one and minus one meet every hypothesis.",
+        "preparer": "site-publication-f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
+        "reviewer": "site-review-lhRzb3dIMRHlB7DhHNh66xQf6QplHHSXL-6GKohg5Ig",
+        "source_sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590",
+        "target_digest": "b83aa62c76ad9bf9563a1f798fd8299186a7791fefaa02737973aa49c68b77fe"
+      },
       "source": {
         "authors": [
           "Rajendra Bhatia",
@@ -35,7 +59,7 @@
         "revision": "f0dcc41eb1355b33119cd43696fbab5ac40b53c4",
         "sha256": "3564db003650198cf5b9a045159f8a4da30a4d67edb9f14b52a2642263cfd590"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b83aa62c76ad9bf9563a1f798fd8299186a7791fefaa02737973aa49c68b77fe"
     }
   }
